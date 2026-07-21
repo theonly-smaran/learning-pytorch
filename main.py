@@ -1,3 +1,7 @@
+#ALL MOVED TO JUPYTR NOTEBOOK
+
+
+
 #imports library that uses torch, numpy, and pandas
 import torch
 import numpy as np
@@ -97,3 +101,25 @@ print("\Tensor multiplication by scalar: Let's multiply a tensor (1d vector) by 
 p = torch.tensor([2,7])
 q = 7*p
 print("7*p = " + str(q))
+
+#now we can also define this thing called a hadamard product (you basically multiply matching indicies, the example will show better)
+print("\nTensor multiplication by each other using hadamard product: Will multiply matching indicies so for <4,5>*<9,3> = <36, 15>")
+u1 = torch.tensor([4,5])
+v1 = torch.tensor([9,3])
+z1 = u1*v1
+print("u1=tensor([4,5]) * v1=tensor([9,3]) = z1 = tensor([36,15]) and here is the actual result: " + str(z1))
+
+#now let's define the dot product
+print("\nThe Dot Product: Scalar output from tensor multiplication. From linear algebra recall dot product represents in a sense how alike two vectors are (the alternate definition involving cosine shows that since multplied by cosine scalar the closer the vectors are the larger the dot product)")
+z2 = torch.dot(u1,v1)
+print("From above, u1 dotted with v1 equals " + str(z2.item()))
+
+#now we define adding a constant to a tensor
+print("\nAdding a constant to a tensor: Will legit just add a value to each index of the tensor, this is called broadcasting")
+z3 = u1+4
+print("From way above, if we add 4 to the tensor u1 we get a tensor with all indices having 4 more than before: " + str(z3))
+
+#Now we will examine some functions that we can apply to tensors
+print("We can find the max and mean of tensors using the max and mean methods respectively")
+n1 = torch.tensor([1,7,15,31,72,-26,2,5])
+print("Mean of the new tensor n1: " + str(n1.float().mean().item()) + ", max of the new tensor n1: " + str(n1.max().item()))
